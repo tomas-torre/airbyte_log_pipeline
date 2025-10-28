@@ -1,4 +1,5 @@
-# airbyte_log_etl  
+# Airbyte Log Pipeline 
+--- 
 Script em Python que extrai, atualiza e consolida logs de execução do Airbyte via API, criando uma base incremental pronta para análise e monitoramento.
 
 ---
@@ -39,13 +40,13 @@ Ele foi criado para facilitar o **acompanhamento das execuções** de pipelines 
 
 ## Fluxo Simplificado do ETL
 
-A[Início] --> B[Leitura do CSV existente]
-B --> C[Consulta à API /jobs/list]
-C --> D[Filtragem e criação do df_new]
-D --> E[Reconsulta de jobs zerados ou antigos]
-E --> F[Concatenação incremental com CSV]
-F --> G[Cálculo de métricas e deduplicação]
-G --> H[Exportação e relatório final]
+[Início] --> [Leitura do CSV existente]
+--> [Consulta à API /jobs/list]
+--> [Filtragem e criação do df_new]
+--> [Reconsulta de jobs zerados ou antigos]
+--> [Concatenação incremental com CSV]
+--> [Cálculo de métricas e deduplicação]
+--> [Exportação e relatório final]
 
 --- 
 
